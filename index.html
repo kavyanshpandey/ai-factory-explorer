@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <meta name="author" content="kavyansh.pandey" />
+    <title>AI Factory Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand"><span class="brand-mark">✦</span><div><strong>ai factory</strong><span>ENGINEERING EXPLORER</span></div></div>
+        <button class="mobile-close" aria-label="Close navigation">×</button>
+        <div class="side-label">LEARN / BUILD</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview"><span>⌂</span> Factory overview</button>
+          <button class="nav-item" data-view="explore"><span>⌘</span> Explore graph <em>live</em></button>
+          <button class="nav-item" data-view="compute"><span>◈</span> Compute & memory</button>
+          <button class="nav-item" data-view="networking"><span>◌</span> Networking</button>
+          <button class="nav-item" data-view="topologies"><span>▦</span> Topologies</button>
+          <button class="nav-item" data-view="simulations"><span>▷</span> Simulations</button>
+          <button class="nav-item" data-view="inference"><span>◉</span> Inference internals <em>deep dive</em></button>
+        </nav>
+        <div class="side-label second">REFERENCE</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="observability"><span>⌁</span> Observability</button>
+          <button class="nav-item" data-view="glossary"><span>?</span> Glossary</button>
+        </nav>
+        <div class="sidebar-foot"><div class="status-dot"></div><div><strong>Illustrative lab</strong><small>Conceptual model · v0.1</small></div></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-button" aria-label="Open navigation">☰</button>
+          <div class="crumbs"><span>Factory</span><b>/</b><strong id="crumb-current">Overview</strong></div>
+          <div class="top-actions"><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">◐</button></div>
+        </header>
+
+        <section class="page-content" id="page-content">
+          <div class="eyebrow">FIELD GUIDE / 01</div>
+          <div class="hero-row"><div><h1>See how the<br /><span>factory thinks.</span></h1><p class="hero-copy">Trace a workload from silicon to cluster. Start with the map, select a component, and follow the traffic.</p></div><div class="hero-aside"><div class="hero-aside-line"></div><p>THE FIRST PRINCIPLE</p><strong>Every workload is a<br />conversation between<br /><span>compute, memory & network.</span></strong></div></div>
+          <div class="learning-path"><div class="path-title"><span class="step-badge">01</span><div><strong>Guided path</strong><small>Start here · 6 min</small></div></div><div class="path-progress"><div class="path-line"><i></i></div><span>1 of 4</span></div><button class="outline-btn" id="start-path">Start the walkthrough <span>↗</span></button></div>
+
+          <div class="section-head"><div><div class="eyebrow">LIVE MAP / RACK 01</div><h2>Inside the training cluster</h2></div><div class="map-tools"><label class="search-wrap"><span>⌕</span><input id="node-search" type="search" placeholder="Find a component…" /></label><button class="icon-btn" id="reset-map" aria-label="Reset graph">↺</button></div></div>
+          <div class="workspace">
+            <section class="graph-panel" aria-label="Interactive factory graph">
+              <div class="graph-toolbar"><div class="fabric-toggles" role="group" aria-label="Show fabric layers"><button class="fabric active" data-fabric="all">All layers</button><button class="fabric" data-fabric="scale-up"><i class="legend cyan"></i>Scale-up</button><button class="fabric" data-fabric="compute"><i class="legend amber"></i>Scale-out</button></div><div class="graph-status"><i></i> 12 nodes · 16 links</div></div>
+              <div class="graph-canvas" id="graph-canvas">
+                <div class="canvas-note"><span class="pulse"></span> SELECT A NODE TO INSPECT</div>
+                <svg class="links" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="link scale-up" data-link="gpu1-nic1" d="M150 150 C260 150 270 235 360 235"/><path class="link scale-up" data-link="gpu2-nic2" d="M150 295 C260 295 270 285 360 285"/><path class="link scale-up" data-link="gpu3-nic3" d="M650 150 C540 150 530 235 440 235"/><path class="link scale-up" data-link="gpu4-nic4" d="M650 295 C540 295 530 285 440 285"/>
+                  <path class="link compute" data-link="nic1-leaf1" d="M385 235 C385 190 280 160 240 105"/><path class="link compute" data-link="nic2-leaf1" d="M385 285 C360 210 290 155 240 105"/><path class="link compute" data-link="nic3-leaf2" d="M415 235 C415 190 520 160 560 105"/><path class="link compute" data-link="nic4-leaf2" d="M415 285 C440 210 510 155 560 105"/>
+                  <path class="link spine" data-link="leaf1-spine1" d="M240 105 L335 55"/><path class="link spine" data-link="leaf1-spine2" d="M240 105 L465 55"/><path class="link spine" data-link="leaf2-spine1" d="M560 105 L335 55"/><path class="link spine" data-link="leaf2-spine2" d="M560 105 L465 55"/>
+                  <path class="sim-path" id="sim-path" d="M150 150 C260 150 270 235 360 235 C385 190 280 160 240 105 L335 55 L560 105 C510 155 440 210 415 235 C530 150 540 150 650 150"/>
+                  <g class="topology-flow-balls training-balls" aria-hidden="true"><circle r="5"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" rotate="auto" path="M150 150 C260 150 270 235 360 235 C385 190 280 160 240 105 L335 55 L560 105 C510 155 440 210 415 235 C530 150 540 150 650 150"/></circle><circle r="5"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" rotate="auto" path="M150 295 C260 295 270 285 360 285 C360 210 290 155 240 105 L465 55 L560 105 C510 155 440 210 415 235 C530 150 540 150 650 150"/></circle><circle r="5"><animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" rotate="auto" path="M650 295 C540 295 530 285 440 285 C440 210 510 155 560 105 L335 55 L240 105 C290 155 360 210 385 285 C530 285 540 295 650 295"/></circle></g>
+                  <g class="topology-flow-balls inference-balls" aria-hidden="true"><circle r="5"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" rotate="auto" path="M650 150 C540 150 530 190 440 235 C415 190 520 160 560 105"/></circle><circle r="5"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" rotate="auto" path="M560 105 C520 160 415 190 415 235 C530 150 540 150 650 150"/></circle></g>
+                </svg>
+                <div class="graph-label top-label">SCALE-OUT FABRIC <span>400 Gb/s</span></div>
+                <button class="node spine-node" data-node="spine1" style="left:42%;top:4%"><span class="node-glyph">⇄</span><b>SPINE 01</b><small>Quantum-2</small></button><button class="node spine-node" data-node="spine2" style="left:58%;top:4%"><span class="node-glyph">⇄</span><b>SPINE 02</b><small>Quantum-2</small></button>
+                <button class="node switch-node" data-node="leaf1" style="left:28%;top:16%"><span class="node-glyph">⌘</span><b>LEAF 01</b><small>ConnectX fabric</small></button><button class="node switch-node" data-node="leaf2" style="left:72%;top:16%"><span class="node-glyph">⌘</span><b>LEAF 02</b><small>ConnectX fabric</small></button>
+                <div class="rack-label left">RACK A <span>HOSTS 01—02</span></div><div class="rack-label right">RACK B <span>HOSTS 03—04</span></div>
+                <button class="node gpu-node" data-node="gpu1" style="left:10%;top:29%"><span class="node-glyph">✦</span><b>GPU 01</b><small>H100 · 80 GB</small></button><button class="node gpu-node" data-node="gpu2" style="left:10%;top:57%"><span class="node-glyph">✦</span><b>GPU 02</b><small>H100 · 80 GB</small></button><button class="node gpu-node" data-node="gpu3" style="left:78%;top:29%"><span class="node-glyph">✦</span><b>GPU 03</b><small>H100 · 80 GB</small></button><button class="node gpu-node" data-node="gpu4" style="left:78%;top:57%"><span class="node-glyph">✦</span><b>GPU 04</b><small>H100 · 80 GB</small></button>
+                <button class="node nic-node" data-node="nic1" style="left:39%;top:43%"><span class="node-glyph">↗</span><b>NIC 01</b><small>ConnectX-7</small></button><button class="node nic-node" data-node="nic2" style="left:39%;top:69%"><span class="node-glyph">↗</span><b>NIC 02</b><small>ConnectX-7</small></button><button class="node nic-node" data-node="nic3" style="left:55%;top:43%"><span class="node-glyph">↗</span><b>NIC 03</b><small>ConnectX-7</small></button><button class="node nic-node" data-node="nic4" style="left:55%;top:69%"><span class="node-glyph">↗</span><b>NIC 04</b><small>ConnectX-7</small></button>
+                <div class="mini-map"><div class="mini-map-view"></div><span>MINI-MAP</span></div>
+              </div>
+              <div class="graph-legend"><span><i class="legend cyan"></i>Scale-up fabric</span><span><i class="legend amber"></i>Scale-out fabric</span><span><i class="legend dashed"></i>Active path</span><span class="legend-note">Illustrative topology · not to scale</span></div>
+            </section>
+            <aside class="inspector" id="inspector"><div class="inspector-kicker"><span class="live-dot"></span> CONTEXTUAL INSPECTOR</div><div id="inspector-content"></div></aside>
+          </div>
+
+          <section class="simulation-card" id="simulation"><div class="sim-head"><div><div class="eyebrow">GUIDED SIMULATION / 01</div><h2 id="simulation-title">Watch a gradient travel</h2><p id="simulation-description">Follow a single 128 MB gradient buffer from GPU 01 to GPU 03 across the cluster.</p></div><div class="sim-select"><label for="scenario">SCENARIO</label><select id="scenario"><option value="transfer">GPU → GPU transfer</option><option value="training">Single-node training</option><option value="inference">Token generation</option></select></div></div><div class="sim-body"><div class="sim-controls"><button class="play-btn" id="play-sim" aria-label="Play simulation">▶</button><button class="small-control" id="step-sim">Step</button><button class="small-control" id="reset-sim">Reset</button><label class="speed-label">Speed <input id="speed" type="range" min="0.5" max="2" value="1" step="0.5" /></label></div><div class="timeline" id="timeline"><div class="timeline-progress"></div><div class="timeline-event active" data-event="0"><span>01</span><b>GPU 01</b><small>source buffer</small></div><div class="timeline-event" data-event="1"><span>02</span><b>NIC 01</b><small>GPUDirect RDMA</small></div><div class="timeline-event" data-event="2"><span>03</span><b>Leaf → Spine</b><small>400 Gb/s fabric</small></div><div class="timeline-event" data-event="3"><span>04</span><b>GPU 03</b><small>remote buffer</small></div></div><div class="sim-metrics"><div><span id="metric-label-one">PAYLOAD</span><strong id="metric-payload">128 MB</strong></div><div><span id="metric-label-two">EST. LINK TIME</span><strong id="metric-time">2.56 ms</strong></div><div><span>PATH</span><strong id="metric-path">GPU 01 → GPU 03</strong></div><div class="sim-explain"><span>WHAT'S HAPPENING</span><strong id="sim-explanation">The source GPU has produced a gradient buffer ready to move.</strong></div></div></div></section>
+          <section class="bottleneck-lab" id="bottleneck-lab"><div class="eyebrow">EXPERIMENT / 02</div><div class="lab-head"><div><h2>Find the hang-up</h2><p>Change one condition at a time. The slowest stage becomes the bottleneck in this simplified model.</p></div><div class="lab-result"><span id="bottleneck-label">BOTTLENECK</span><strong id="bottleneck-value">Network</strong></div></div><div class="lab-grid"><div class="lab-controls"><label>Compute time <output id="compute-output">18 ms</output><input id="compute-slider" type="range" min="5" max="60" value="18" /></label><label>Memory pressure <output id="memory-output">32%</output><input id="memory-slider" type="range" min="5" max="100" value="32" /></label><label>Network contention <output id="network-output">48%</output><input id="network-slider" type="range" min="0" max="100" value="48" /></label><label>Concurrent requests <output id="queue-output">8</output><input id="queue-slider" type="range" min="1" max="32" value="8" /></label></div><div class="bottleneck-chart"><div class="bottle-row"><span>Compute</span><div><i id="bar-compute"></i></div><b id="bar-compute-value">18 ms</b></div><div class="bottle-row"><span>Memory</span><div><i id="bar-memory"></i></div><b id="bar-memory-value">32%</b></div><div class="bottle-row"><span>Network</span><div><i id="bar-network"></i></div><b id="bar-network-value">48%</b></div><div class="bottle-row"><span>Queue</span><div><i id="bar-queue"></i></div><b id="bar-queue-value">8</b></div><p id="bottleneck-explanation">Network contention is limiting how quickly work can leave the host.</p></div></div></section>
+          <footer><span>AI FACTORY EXPLORER · BUILT BY KAVYANSH.PANDEY</span><span>Conceptual learning tool · <a href="mailto:kavyansh.pandey@gmail.com?subject=AI%20Factory%20Explorer%20feedback&body=Hi%20Kavyansh%2C%0A%0AHere%27s%20my%20feedback%3A%0A%0A">Send feedback by email ↗</a></span></footer>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
